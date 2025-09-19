@@ -1,0 +1,47 @@
+
+<div class="calculator-container">
+  <h2>Company Carbon Footprint Calculator</h2>
+  <p class="subtitle">Enter your company’s activity data to calculate emissions</p>
+
+  <form (ngSubmit)="submitForm()">
+    <div class="input-grid">
+      <div *ngFor="let act of activities" class="input-group">
+        <label>{{ act.label }}</label>
+        <input type="number" [(ngModel)]="act.quantity" name="{{act.activity}}" min="0" />
+      </div>
+    </div>
+
+    <button type="submit" class="calculate-btn" [disabled]="loading">
+      {{ loading ? 'Calculating...' : 'Calculate Emissions' }}
+    </button>
+  </form>
+
+  <!-- Error message -->
+  <div *ngIf="error" class="error-msg">{{ error }}</div>
+
+  <!-- Results -->
+  <div *ngIf="totalEmissions !== null" class="result-card">
+    <h3>Total Emissions</h3>
+    <div class="result-value">{{ totalEmissions | number:'1.2-2' }} kg CO₂</div>
+
+    <h4>Breakdown by Activity</h4>
+    <table class="results-table">
+      <thead>
+      <tr>
+        <th>Activity</th>
+        <th>Quantity</th>
+        <th>Unit</th>
+        <th>Emissions (kg CO₂)</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let res of activityResults">
+        <td>{{ res.activity }}</td>
+        <td>{{ res.quantity }}</td>
+        <td>{{ res.unit }}</td>
+        <td>{{ res.emissions | number:'1.2-2' }}</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

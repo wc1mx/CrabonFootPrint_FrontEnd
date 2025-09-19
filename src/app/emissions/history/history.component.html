@@ -1,0 +1,34 @@
+
+<div class="history-container">
+  <h2>Calculation History</h2>
+
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="error" class="error-msg">{{ error }}</div>
+
+  <table *ngIf="!loading && history.length > 0" class="history-table">
+    <thead>
+    <tr>
+      <th>Date</th>
+      <th>Total Emissions (kg CO₂)</th>
+      <th>Details</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let calc of history">
+      <td>{{ calc.createdAt | date:'short' }}</td> <!-- fixed -->
+      <td>{{ calc.totalEmissions | number:'1.2-2' }}</td>
+      <td>
+        <ul>
+          <li *ngFor="let act of calc.activities">
+            {{ act.activityName }}: {{ act.quantity }} {{ act.unit }} → {{ act.emissions }} kg CO₂
+          </li>
+        </ul>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && history.length === 0">
+    No past calculations found.
+  </div>
+</div>
